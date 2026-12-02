@@ -27,6 +27,8 @@ de servidor. A publicação do Core não altera esse acesso.
 
 | App | Hospedagem real | Commit em produção | Ponto de restauração | PR | Data |
 | --- | --- | --- | --- | --- | --- |
-| Business English | Vercel | b3578ef | 3e90cfe | #62, #63 | 2 de dezembro de 2026 |
+| Business English | Vercel | 3332976 | b3578ef | #62, #63 | 2 de dezembro de 2026 |
 
 O commit c7e9c75 recuperou as quatro funções. O merge 3e90cfe publicou a contingência. O merge b3578ef tornou o catálogo do próprio Vercel a fonte principal. O commit 38a08db é a revisão anterior à contingência. Teste local em 390 e 1440 px abriu a primeira aula de cada módulo online e offline após cache.
+
+O commit 3332976 publicou o rótulo Viagem aos EUA. As quatro URLs foram conferidas e permanecem iguais. O rollback imediato desta mudança é b3578ef.
