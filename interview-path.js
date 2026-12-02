@@ -109,3 +109,17 @@ function saveSim(){
   activeSimulation.index=index+1;renderConversation();
 }
 init();
+
+function filterInterviewLessons(query) {
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const terms = normalize(query).trim().split(/\s+/);
+  let count = 0;
+  $('view').querySelectorAll('.lessonBtn').forEach(button => {
+    const title = normalize(button.textContent);
+    button.hidden = !terms.every(term => title.includes(term));
+    if (!button.hidden) count++;
+  });
+  $('interview-search-status').textContent = count
+    ? `${count} ${count === 1 ? 'lição encontrada' : 'lições encontradas'}`
+    : 'Nenhuma lição encontrada.';
+}
