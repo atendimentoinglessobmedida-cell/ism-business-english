@@ -1,5 +1,4 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.ISM_PLAYWRIGHT_MODULE || 'playwright');
 
@@ -23,21 +22,23 @@ async function main() {
       const page = await browser.newPage({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       let unavailable = true;
       let failedRequests = 0;
-      let blockBackup = true;
       const errors = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
       });
-      await page.route('**/ism-course-content-v2?module=*', async route => {
-        const id = Number(new URL(route.request().url()).searchParams.get('module'));
+      const remoteCoreRequests = [];
+      page.on('request', request => {
+        if (/\/functions\/v1\/ism-(?:course-content|phase[34]-content)/.test(request.url())) {
+          remoteCoreRequests.push(request.url());
+        }
+      });
+      await page.route('**/assets/core-catalog/*.json', route => {
         if (unavailable) {
           failedRequests++;
           return route.fulfill({ status: 503, json: { ok: false } });
         }
-        await route.fulfill({ json: catalog[id - 1] });
+        return route.continue();
       });
-      await page.route('**/assets/core-catalog/*.json', route =>
-        blockBackup ? route.fulfill({ status: 503 }) : route.continue());
       await page.goto('http://127.0.0.1:4178/');
       const start = page.getByText('Começar primeira aula', { exact: true }).first();
       await start.press('Enter');
@@ -48,7 +49,7 @@ async function main() {
       await page.locator('#journey.on').waitFor();
       await page.goto('http://127.0.0.1:4178/index.html#lesson/1.1/0');
       await page.getByRole('button', { name: 'Tentar novamente' }).waitFor();
-      blockBackup = false;
+      unavailable = false;
       await page.getByRole('button', { name: 'Tentar novamente' }).press('Enter');
       await page.locator('#lessonBody h2').filter({ hasText: 'Professional Greetings & Introductions' }).waitFor();
       for (const screen of ['learn', 'listen', 'notice', 'practice']) {
@@ -66,8 +67,9 @@ async function main() {
       await page.reload();
       const last = catalog.at(-1).data.lessons[0];
       await page.locator('#lessonBody h2').filter({ hasText: last.title }).waitFor();
+      assert.deepEqual(remoteCoreRequests, []);
       await page.close();
-      console.log(width + ' px: abrir por teclado, erro, tentar novamente, etapas, contingência e primeira aula dos 12 módulos.');
+      console.log(width + ' px: abrir por teclado, erro, tentar novamente, etapas, catálogo no mesmo domínio e primeira aula dos 12 módulos.');
     }
   } finally {
     await browser?.close();
