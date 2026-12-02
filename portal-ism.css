@@ -44,3 +44,7 @@ h2 { font-size: 1.8rem; }
 @media (max-width: 42rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
 body[data-ism-page="portal-ism"] .intro h1 { color: #fff; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; }
+
+.course-help { margin-top: 1.25rem; }
+.course-help summary { min-height: 44px; padding-block: .65rem; cursor: pointer; font-weight: 700; }
+.course-help p { max-width: 42rem; }
