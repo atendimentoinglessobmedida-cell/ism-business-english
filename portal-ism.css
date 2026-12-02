@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #12293b;
+  background: #f6f5ef;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #8c3a15; outline-offset: 4px; }
+.wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; }
+.brand { display: inline-flex; gap: .7rem; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; }
+.mark { border-radius: .65rem; background: #12293b; color: #fff; padding: .5rem .65rem; }
+.jump, .secondary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.intro {
+  padding: clamp(1.35rem, 5vw, 4rem);
+  border-radius: 1.4rem;
+  background: radial-gradient(ellipse at 92% 16%, #2d566e, #12293b 60%);
+  color: #fff;
+}
+.intro a:focus-visible { outline-color: #ffd8ac; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.055em; }
+.intro p { margin-top: .9rem; max-width: 32rem; font-size: clamp(1.05rem, 3vw, 1.32rem); }
+.courses { padding-block: 2.5rem; }
+.section-head { display: grid; gap: .3rem; margin-bottom: 1.2rem; }
+h2 { font-size: 1.8rem; }
+.section-head p, .course p { color: #40515d; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.course { border: 1px solid #d8d9d1; border-top: .35rem solid var(--accent); border-radius: .95rem; background: #fff; padding: clamp(1rem, 3vw, 1.65rem); }
+.course h3 { font-size: 1.4rem; }
+.course p { margin: .35rem 0 1rem; }
+.business { --accent: #23506b; }
+.young { --accent: #23614e; }
+.easy { --accent: #67469b; }
+.travel { --accent: #9e4d24; }
+.action { display: inline-flex; align-items: center; min-height: 48px; border-radius: .55rem; padding: .6rem .85rem; background: #12293b; color: #fff; text-decoration: none; font-weight: 700; }
+.action:hover { background: #2d4f63; }
+.secondary { display: flex; width: fit-content; margin-top: .25rem; }
+.footer { border-top: 1px solid #d8d9d1; color: #40515d; padding-block: 1rem 2rem; }
+@media (max-width: 42rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
