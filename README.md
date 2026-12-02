@@ -32,3 +32,16 @@ Use a versão atual em https://ism-business-english.vercel.app/ e a instalação
 ## Padronização ISM em preview
 
 Mapa da camada comum, comandos, ambientes, contribuição, novas aulas e rollback: [Guia incremental](docs/ism/README.md). Execute `npm run verify`. Produção só pode ser promovida após aprovação explícita.
+
+## Fonte da versão pública
+
+A revisão de restauração verificada no domínio Vercel em 2 de dezembro de 2026 é
+`38a08dbb7a665639a23a29d4f4df267ce55a788f`, da branch
+`preview/ism-shared-kit-0.1.0-20261109`. A branch `main` contém o bootstrap.
+A branch `fix/portal-ism-vercel` foi usada para introduzir o portal por PR e
+a revisão mesclada é a referência para alterações na versão pública.
+
+O curso regular usa `ism-course-content-v2`. A função versionada em
+`supabase/functions/ism-course-content` contém os módulos 1–6 do catálogo
+anterior. O teste com essa cópia verifica os 51 IDs locais. Verificar o
+catálogo publicado inteiro exige acesso à fonte das 98 lições.

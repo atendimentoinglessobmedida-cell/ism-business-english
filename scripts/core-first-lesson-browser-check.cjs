@@ -38,19 +38,24 @@ async function main() {
     for (const width of [390, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       let unavailable = true;
+      let failedRequests = 0;
       const errors = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
       });
       await page.route('**/ism-course-content-v2?module=*', async route => {
         const id = Number(new URL(route.request().url()).searchParams.get('module'));
-        if (unavailable) return route.fulfill({ status: 503, json: { ok: false } });
+        if (unavailable) {
+          failedRequests++;
+          return route.fulfill({ status: 503, json: { ok: false } });
+        }
         await route.fulfill({ json: await moduleData(id) });
       });
       await page.goto('http://127.0.0.1:4178/');
       const start = page.getByText('Começar primeira aula', { exact: true }).first();
       await start.press('Enter');
-      await page.getByRole('alert').filter({ hasText: 'Não foi possível abrir a lição' }).waitFor();
+      await page.getByRole('alert').filter({ hasText: 'O servidor de lições está indisponível' }).waitFor();
+      assert.equal(failedRequests, 2);
       assert(errors.some(message => message.includes('Falha ao abrir lição 1.1') && message.includes('HTTP 503')));
       await page.getByRole('button', { name: 'Voltar ao curso' }).press('Enter');
       await page.locator('#journey.on').waitFor();
