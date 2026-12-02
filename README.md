@@ -41,7 +41,7 @@ A revisão de restauração verificada no domínio Vercel em 2 de dezembro de 20
 A branch `fix/portal-ism-vercel` foi usada para introduzir o portal por PR e
 a revisão mesclada é a referência para alterações na versão pública.
 
-O curso regular usa `ism-course-content-v2`. A função versionada em
-`supabase/functions/ism-course-content` contém os módulos 1–6 do catálogo
-anterior. O teste com essa cópia verifica os 51 IDs locais. Verificar o
-catálogo publicado inteiro exige acesso à fonte das 98 lições.
+O curso regular usa `ism-course-content-v2`. As funções originais do Core estão em `supabase/functions/`. O build
+compõe os 12 módulos e 98 lições com a mesma função v2 e gera apenas o
+catálogo público de contingência em `dist/assets/core-catalog/`. A validação
+reproduz as funções recuperadas localmente, sem depender do Supabase ativo.

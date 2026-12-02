@@ -12,24 +12,38 @@ function show(id,opts={}){document.querySelectorAll('.panel').forEach(x=>x.class
 async function getModule(id) {
   if (cache[id]) return cache[id];
   const url = API + '?module=' + id;
+  let failure;
   for (let attempt = 0; attempt < 2; attempt++) {
     let response;
     try {
       response = await fetch(url, {signal: AbortSignal.timeout(6000)});
     } catch (error) {
-      if (!navigator.onLine || attempt === 1) throw error;
+      failure = error;
+      if (!navigator.onLine) break;
       continue;
     }
-    if (response.status >= 500 && attempt === 0 && navigator.onLine) continue;
     if (!response.ok) {
-      throw Object.assign(new Error('HTTP ' + response.status + ' ao carregar ' + url), {status: response.status});
+      failure = Object.assign(new Error('HTTP ' + response.status + ' ao carregar ' + url), {status: response.status});
+      if (response.status >= 500) continue;
+      throw failure;
     }
-    const payload = await response.json();
-    if (!payload.ok || !Array.isArray(payload.data?.lessons)) {
-      throw new Error('Catálogo inválido para o módulo ' + id);
-    }
-    return cache[id] = payload.data;
+    return cache[id] = await readCoreModule(response, id);
   }
+
+  const backup = await fetch('./assets/core-catalog/' + id + '.json', {signal: AbortSignal.timeout(6000)})
+    .catch(() => null);
+  if (!backup?.ok) throw failure;
+  const module = await readCoreModule(backup, id, true);
+  console.info('Módulo ' + id + ' aberto com o catálogo de contingência.', failure);
+  return cache[id] = module;
+}
+async function readCoreModule(response, id, contingency = false) {
+  const payload = await response.json();
+  if (!payload.ok || !Array.isArray(payload.data?.lessons) ||
+      (contingency && (payload.source !== 'contingency' || Number(payload.data.id) !== Number(id)))) {
+    throw new Error('Catálogo inválido para o módulo ' + id);
+  }
+  return payload.data;
 }
 function coreLessonErrorMessage(error) {
   if (!navigator.onLine) return 'Você está sem conexão. Reconecte-se para carregar esta lição.';

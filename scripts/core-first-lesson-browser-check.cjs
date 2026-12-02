@@ -1,28 +1,12 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { spawn } = require('node:child_process');
-const vm = require('node:vm');
 const { chromium } = require(process.env.ISM_PLAYWRIGHT_MODULE || 'playwright');
 
-let serve;
-vm.runInNewContext(fs.readFileSync('supabase/functions/ism-course-content/index.ts', 'utf8'), {
-  URL, Response, Deno: { serve: handler => { serve = handler; } },
-});
-
-async function moduleData(id) {
-  return serve(new Request('https://example.test/?module=' + id)).json();
-}
-
 async function main() {
-  const html = fs.readFileSync('index.html', 'utf8');
-  const counts = JSON.parse(html.match(/COUNTS=(\{[^}]+\})/)[1].replace(/(\d+):/g, '"$1":'));
-  for (let module = 1; module <= 6; module++) {
-    const { data } = await moduleData(module);
-    assert.deepEqual(data.lessons.map(lesson => lesson.id),
-      Array.from({ length: counts[module] }, (_, index) => module + '.' + (index + 1)));
-  }
-  console.log('IDs confirmados nos 51 registros dos módulos 1–6 versionados localmente.');
-
+  const { coreCatalog } = await import('./core-catalog.mjs');
+  const catalog = await coreCatalog();
+  console.log('IDs confirmados: 12 módulos e 98 aulas nas funções recuperadas.');
   const server = spawn(process.execPath, ['scripts/serve-static.mjs', '--dist'], {
     env: { ...process.env, PORT: '4178' },
     stdio: ['ignore', 'pipe', 'inherit'],
@@ -39,6 +23,7 @@ async function main() {
       const page = await browser.newPage({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       let unavailable = true;
       let failedRequests = 0;
+      let blockBackup = true;
       const errors = [];
       page.on('console', message => {
         if (message.type() === 'error') errors.push(message.text());
@@ -49,8 +34,10 @@ async function main() {
           failedRequests++;
           return route.fulfill({ status: 503, json: { ok: false } });
         }
-        await route.fulfill({ json: await moduleData(id) });
+        await route.fulfill({ json: catalog[id - 1] });
       });
+      await page.route('**/assets/core-catalog/*.json', route =>
+        blockBackup ? route.fulfill({ status: 503 }) : route.continue());
       await page.goto('http://127.0.0.1:4178/');
       const start = page.getByText('Começar primeira aula', { exact: true }).first();
       await start.press('Enter');
@@ -61,7 +48,7 @@ async function main() {
       await page.locator('#journey.on').waitFor();
       await page.goto('http://127.0.0.1:4178/index.html#lesson/1.1/0');
       await page.getByRole('button', { name: 'Tentar novamente' }).waitFor();
-      unavailable = false;
+      blockBackup = false;
       await page.getByRole('button', { name: 'Tentar novamente' }).press('Enter');
       await page.locator('#lessonBody h2').filter({ hasText: 'Professional Greetings & Introductions' }).waitFor();
       for (const screen of ['learn', 'listen', 'notice', 'practice']) {
@@ -69,10 +56,18 @@ async function main() {
         await page.locator('#lessonBody .screen-' + screen).waitFor();
         assert((await page.locator('#lessonBody .lesson-screen').innerText()).trim().length > 50);
       }
-      await page.goto('http://127.0.0.1:4178/index.html#lesson/2.1/0');
-      await page.locator('#lessonBody h2').filter({ hasText: 'Common Meeting Types' }).waitFor();
+      for (const entry of catalog) {
+        const first = entry.data.lessons[0];
+        await page.goto('http://127.0.0.1:4178/index.html#lesson/' + first.id + '/learn');
+        await page.locator('#lessonBody h2').filter({ hasText: first.title }).waitFor();
+        await page.locator('#lessonBody .screen-learn').waitFor();
+      }
+      unavailable = false;
+      await page.reload();
+      const last = catalog.at(-1).data.lessons[0];
+      await page.locator('#lessonBody h2').filter({ hasText: last.title }).waitFor();
       await page.close();
-      console.log(width + ' px: abrir por teclado, erro, tentar novamente, etapas e outra lição.');
+      console.log(width + ' px: abrir por teclado, erro, tentar novamente, etapas, contingência e primeira aula dos 12 módulos.');
     }
   } finally {
     await browser?.close();
