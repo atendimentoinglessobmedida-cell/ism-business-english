@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { writeCoreCatalog } from './core-catalog.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +25,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   }
 }
 fs.cpSync(path.join(root, 'assets'), path.join(output, 'assets'), { recursive: true });
+await writeCoreCatalog(output);
 const missing = [];
 for (const name of fs.readdirSync(output).filter(name => name.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(output, name), 'utf8');
