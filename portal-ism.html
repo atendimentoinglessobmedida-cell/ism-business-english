@@ -28,6 +28,13 @@
         <h2 id="courses-title">Seus cursos</h2>
         <p>Use a conta que você já tem em cada curso.</p>
       </div>
+      <div class="portal-course-actions">
+        <label for="portal-course-query">Buscar curso</label>
+        <input id="portal-course-query" type="search" placeholder="Nome ou tema do curso">
+        <a class="action" id="portal-resume" hidden>Continuar de onde parei</a>
+        <small id="portal-resume-course"></small>
+        <p id="portal-search-status" role="status"></p>
+      </div>
       <div class="grid">
         <article class="course business">
           <h3>Business English</h3>
@@ -57,5 +64,6 @@
     </section>
   </main>
   <footer class="wrap footer">Inglês Sob Medida</footer>
+<script src="portal-courses.js" defer></script>
 </body>
 </html>
