@@ -80,7 +80,12 @@ const ui=globalThis.ISMStrings.adapter;
   props.progressResources=[action(ui.label045,'rewards','index.html#levels','progresso'),{label:ui.label046,tab:'perfil',run:()=>window.ISMNavigation.navigate('perfil','preferencias')}];
  }else{
   const command=(label,page)=>({label,run:()=>{if(isInteractive()){setNav(page);show(page);if(page==='toolkit')renderToolkit();if(page==='simulate')renderSimulation();}else location.href='index.html#'+page;}});
-  props.shortcuts=[link('Entrevistas','interview.html'),{label:ui.label006,group:'revisao'},{label:ui.label047,group:'situacoes'}];
+  props.shortcuts=[];
+  props.homeAreas=[
+   link('Aulas','index.html#ism/aulas'),link('Simulações','index.html#simulate'),
+   link('Entrevistas','interview.html'),link('Jogos','skills-studio.html'),
+   link('Progresso','index.html#ism/progresso')
+  ];
   props.pillars=[
    {id:'aulas',label:ui.label005,description:ui.label048,resources:[]},
    {id:'revisao',label:ui.label006,description:ui.label049,resources:[command(ui.label050,'smartreview'),link(ui.label051,'reviews.html'),review]},
