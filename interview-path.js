@@ -38,15 +38,15 @@ function stageProgress(id) {
 function stepDone(id){const p=stageProgress(id);return p.current===p.total;}
 function mastery(){return [2,3,4,5,6,7,8,9,10].every(stepDone);}
 function progressBar(percent,label){return '<div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><i style="width:'+percent+'%"></i></div>';}
-async function init(){
+async function init(section){
   $('view').innerHTML='<div class="card" role="status">Carregando Interview Lab…</div>';
   try{
     const [c,p,s]=await Promise.all([j(CONTENT),j(PATH),j(SIMS+'?module=P1')]);
     if(!Array.isArray(p.data?.stages)||!Array.isArray(s.data))throw Error('invalid data');
     catalog=c.data;pathway=p.data;guided=s.data.filter(sim=>sim.module==='P1');
     if(guided.length!==4||guided.some(sim=>!textFilled(sim.opening)||!Array.isArray(sim.turns)||!sim.turns.length||sim.turns.some(t=>!textFilled(t.prompt))))throw Error('invalid simulations');
-    showDashboard();
-  }catch(error){$('view').innerHTML='<div class="card"><h3>Não foi possível carregar o Interview Lab.</h3><p class="muted">Seu progresso salvo continua neste navegador.</p><button class="btn" onclick="init()">TENTAR NOVAMENTE</button></div>';}
+    if(section==='simulacao')simulations();else showDashboard();
+  }catch(error){$('view').innerHTML='<div class="card"><h3>Não foi possível carregar o Interview Lab.</h3><p class="muted">Seu progresso salvo continua neste navegador.</p><button class="btn" onclick="openInterviewEntry()">TENTAR NOVAMENTE</button></div>';}
 }
 function showDashboard(){
   activeSimulation=null;
@@ -101,4 +101,67 @@ function saveSim(){
   try{save();}catch(error){st.sims[id]=previous;$('simStatus').textContent='Não foi possível salvar. Copie sua resposta e tente novamente.';return;}
   activeSimulation.index=index+1;renderConversation();
 }
-init();
+const interviewSections = {
+  vocabulario: {title:'Vocabulário',endpoint:LAB+'?section=language',
+    items:data=>data.actionVerbs.map(verb=>[verb])},
+  frases: {title:'Frases',endpoint:LAB+'?section=language',
+    items:data=>data.transitions.map(phrase=>[phrase])},
+  perguntas: {title:'Perguntas',endpoint:LAB+'?section=questionBank',
+    items:data=>data.map(question=>[question.q,question.skill])},
+  simulacao: {title:'Simulação'}
+};
+const interviewSectionId = new URL(location.href).searchParams.get('secao');
+
+async function openInterviewEntry(){
+  if(!Object.hasOwn(interviewSections,interviewSectionId))return init();
+  const section=interviewSections[interviewSectionId];
+  const activeLink=[...document.querySelectorAll('.interview-quick-links a')]
+    .find(link=>new URL(link.href).searchParams.get('secao')===interviewSectionId);
+  activeLink.setAttribute('aria-current','page');
+
+  if(interviewSectionId==='simulacao'){
+    await init(interviewSectionId);
+  }else{
+    $('view').innerHTML='<div class="card" role="status">Carregando seção…</div>';
+    try{
+      const {data}=await j(section.endpoint);
+      const items=section.items(data);
+      $('view').innerHTML='<div class="card"><h1>'+section.title+'</h1><ul class="interview-reference">'+
+        items.map(([text,detail])=>'<li><span lang="en">'+esc(text)+'</span>'+
+          (detail?'<small lang="en">'+esc(detail)+'</small>':'')+
+          '<button class="audio" type="button" onclick="speak('+arg(text)+')">Ouvir<span class="interview-sr-only"> '+esc(text)+'</span></button></li>').join('')+
+        '</ul></div>';
+    }catch(error){
+      console.error('Erro ao carregar seção do Job Interview',error);
+      $('view').innerHTML='<div class="card"><h1>'+section.title+'</h1><p role="status">Não foi possível carregar esta seção. Verifique sua conexão e tente novamente.</p><button class="btn" type="button" onclick="openInterviewEntry()">Tentar novamente</button></div>';
+    }
+  }
+
+  $('interview-share').hidden=false;
+  const heading=$('view').querySelector('h1,h2,h3');
+  if(heading){
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+  }
+}
+
+$('interview-share-button').addEventListener('click',async()=>{
+  const url=new URL(location.pathname,location.origin);
+  url.searchParams.set('secao',interviewSectionId);
+  const title=interviewSections[interviewSectionId].title+' · ISM Business English';
+  try{
+    if(navigator.share)await navigator.share({title,url:url.href});
+    else{
+      await navigator.clipboard.writeText(url.href);
+      $('interview-share-status').textContent='Link copiado.';
+    }
+  }catch(error){
+    if(error.name==='AbortError')return;
+    $('interview-share-fallback').hidden=false;
+    const field=$('interview-share-url');
+    field.value=url.href;
+    field.focus();
+    field.select();
+  }
+});
+openInterviewEntry();
