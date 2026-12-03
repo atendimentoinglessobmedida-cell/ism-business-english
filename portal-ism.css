@@ -62,3 +62,17 @@ body[data-ism-page="portal-ism"] .intro h1 { color: #fff; font-size: clamp(2.8re
 .course .action:hover { filter: brightness(.9); }
 .course-help { border: 1px solid #d8d9d1; border-radius: .9rem; padding-inline: .9rem; background: #fff; }
 .course-help p { padding-bottom: .8rem; }
+
+body[data-ism-page="portal-ism"] .intro h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: -.055em;
+}
+.masthead .brand { gap: .8rem; letter-spacing: -.015em; }
+.masthead .jump { padding-inline: .75rem; border-radius: .65rem; }
+.masthead .jump:hover { background: #12293b12; }
+.intro p { max-width: 34ch; line-height: 1.55; }
+.course h3 { letter-spacing: -.02em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course .action { transition: transform .18s ease, filter .18s ease; }
+  .course .action:hover { transform: translateY(-2px); }
+}
