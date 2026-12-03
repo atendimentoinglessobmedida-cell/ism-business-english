@@ -48,3 +48,17 @@ body[data-ism-page="portal-ism"] .intro h1 { color: #fff; font-size: clamp(2.8re
 .course-help { margin-top: 1.25rem; }
 .course-help summary { min-height: 44px; padding-block: .65rem; cursor: pointer; font-weight: 700; }
 .course-help p { max-width: 42rem; }
+
+.course {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 1.15rem;
+  padding: clamp(1.1rem, 4vw, 1.8rem);
+  box-shadow: 0 8px 22px #12293b12;
+}
+.course p { flex: 1; }
+.course .action { background: var(--accent); }
+.course .action:hover { filter: brightness(.9); }
+.course-help { border: 1px solid #d8d9d1; border-radius: .9rem; padding-inline: .9rem; background: #fff; }
+.course-help p { padding-bottom: .8rem; }
