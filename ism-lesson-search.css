@@ -18,3 +18,5 @@
 .ism-lesson-search li small { display: block; text-decoration: none; }
 .ism-lesson-search :focus-visible { outline: 2px solid #22737a; outline-offset: 2px; }
 @media (max-width: 1030px) { .ism-lesson-search { margin-inline: 14px; } }
+
+.ism-lesson-search summary svg,.ism-lesson-actions svg{vertical-align:text-bottom;margin-inline-end:.35em}
