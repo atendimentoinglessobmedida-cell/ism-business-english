@@ -1,0 +1,17 @@
+/* Vocabulary cards with expansion, translation, two examples and audio (lessons 1.2, 1.6, 2.4, 3.8). */
+.vx-card{display:block;padding:16px 0;border-bottom:1px solid var(--bd,#dde7ea)}
+.vx-card:last-child{border-bottom:0}
+.vx-head,.vx-line{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vx-term{min-width:0;flex:1}
+.vx-term .en{font-size:20px;line-height:1.35}
+.vx-term .en b{font-size:22px;letter-spacing:.2px}
+.vx-full{font-weight:600}
+.vx-term .pt{margin-top:2px}
+.vx-examples{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.vx-examples li{padding:10px 12px;border-left:3px solid var(--t,#22d5d5);background:rgba(34,213,213,.08);border-radius:8px}
+.vx-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.vx-line .en{margin:0;font-size:17px;line-height:1.45;flex:1;min-width:0}
+.vx-examples .pt{margin:4px 0 0;font-size:15px;line-height:1.45}
+button.audio.vx-audio{flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 12px}
+.flow-hide-translations .vx-examples .pt,.lesson-hide-pt .vx-examples .pt{display:none!important}
+@media(max-width:420px){.vx-term .en{font-size:18px}.vx-term .en b{font-size:20px}.vx-line .en{font-size:16px}}
