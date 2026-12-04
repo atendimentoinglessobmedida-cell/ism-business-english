@@ -9,6 +9,7 @@ for(const file of ['published-functional-check','core-resume-contract-check','pe
 for(const file of ['premium-check','premium-progress-check','authentic-listening-check','regional-audio-check'])run([`.ci/${file}.cjs`]);
 run(['scripts/access-session-check.mjs']);
 run(['scripts/pedagogy-content-check.mjs']);
+run(['scripts/vocab-content-check.mjs']);
 run(['scripts/legacy-access-rollout-check.mjs']);
 run(['scripts/release-readiness-check.mjs']);
 run(['scripts/build-static.mjs']);
