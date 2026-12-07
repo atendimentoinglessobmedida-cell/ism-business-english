@@ -76,3 +76,19 @@ body[data-ism-page="portal-ism"] .intro h1 {
   .course .action { transition: transform .18s ease, filter .18s ease; }
   .course .action:hover { transform: translateY(-2px); }
 }
+
+.portal-course-actions {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+body[data-ism-page="portal-ism"] .portal-course-actions input {
+  min-height: 44px;
+  width: min(100%, 28rem);
+  padding-inline: 12px;
+  border-radius: 8px;
+}
+
+#portal-resume[hidden], #cursos .course[hidden], #portal-search-status:empty { display: none; }
