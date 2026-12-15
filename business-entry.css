@@ -63,3 +63,37 @@ body[data-ism-page="interview"] .interview-quick-links a[aria-current="page"] {
 }
 
 .business-home-areas .ism-resource::after { content: none; }
+
+/* Accessible controls and feedback */
+:is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button) {
+  min-block-size: 44px;
+  scroll-margin-block: 5rem;
+  overflow-wrap: anywhere;
+}
+:is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):focus-visible {
+  outline: 3px solid #205ec5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+:is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]) {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.interview-quick-links { scroll-padding-inline: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button) { transition: box-shadow 150ms ease, translate 150ms ease, background-color 150ms ease; }
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):not(:disabled):active { translate: 0 1px; }
+}
+@media (hover: hover) {
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):not(:disabled):not(:focus-visible):hover { box-shadow: 0 3px 10px #205ec530, inset 0 -2px #205ec5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button), :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button)::before, :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button)::after { animation: none !important; transition: none !important; }
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):hover { transform: none !important; }
+}
+@media (forced-colors: active) {
+  :is(.business-home-areas .ism-resource, .interview-quick-links a.btn, .interview-reference button):focus-visible { outline-color: Highlight; }
+}
+.interview-reference li { line-height: 1.55; scroll-margin-top: 6rem; }
+.interview-reference li:focus-within { box-shadow: inset 3px 0 #205ec5; padding-inline-start: 10px; }
+@media (max-width: 360px) { .interview-quick-links { grid-template-columns: 1fr; } }
