@@ -25,6 +25,14 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   }
 }
 fs.cpSync(path.join(root, 'assets'), path.join(output, 'assets'), { recursive: true });
+const hubOutput = path.join(output, 'hub');
+fs.mkdirSync(path.join(hubOutput, 'icons'), { recursive: true });
+for (const name of [
+  'index.html', 'admin.html', 'styles.css', 'install.js', 'manifest.webmanifest',
+  'icons/ism-192.png', 'icons/ism-512.png',
+]) {
+  fs.copyFileSync(path.join(root, 'hub', name), path.join(hubOutput, name));
+}
 await writeCoreCatalog(output);
 const missing = [];
 for (const name of fs.readdirSync(output).filter(name => name.endsWith('.html'))) {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12293b">
+  <title>Área do aluno | ISM Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/ism-192.png">
+  <meta name="description" content="Abra seu curso de inglês do ISM Hub.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="wrap masthead">
+    <a class="brand" href="./index.html">
+      <span class="mark">ISM</span>
+      <span>Inglês Sob Medida</span>
+    </a>
+    <a class="jump" href="#cursos">Ver cursos</a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Área do aluno</h1>
+      <p>Escolha seu curso e entre com o acesso cadastrado pelo professor.</p>
+      <button class="action install-button" id="install-hub" type="button" hidden>Instalar ISM Hub</button>
+      <details class="course-help" id="install-help">
+        <summary>Como instalar no celular</summary>
+        <p>No Android, abra o menu do Chrome e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>. No iPhone, abra no Safari, toque em Compartilhar e em <strong>Adicionar à Tela de Início</strong>.</p>
+      </details>
+    </section>
+    <section class="courses" id="cursos" aria-labelledby="courses-title">
+      <div class="section-head">
+        <h2 id="courses-title">Seus cursos</h2>
+        <p>Use a conta que você já tem em cada curso.</p>
+      </div>
+      <div class="grid">
+        <article class="course business">
+          <h3>Business English</h3>
+          <p>Inglês para reuniões, apresentações e conversas de trabalho.</p>
+          <a class="action" href="https://ism-business-english.vercel.app/">Abrir Business English</a>
+        </article>
+        <article class="course young">
+          <h3>Young English</h3>
+          <p>Inglês para jovens, com jogos e atividades guiadas.</p>
+          <a class="action" href="https://youngenglish.vercel.app/">Abrir Young English</a>
+        </article>
+        <article class="course easy">
+          <h3>Easy English</h3>
+          <p>Inglês para conversas e situações do dia a dia.</p>
+          <a class="action" href="https://ism-easy-english.equipesonar.chatgpt.site/">Abrir Easy English</a>
+        </article>
+        <article class="course travel">
+          <h3>Travel English</h3>
+          <p>Pratique inglês para aeroportos, hotéis e passeios.</p>
+          <a class="action" href="https://ingles-sob-medida-viagem.equipesonar.chatgpt.site/">Abrir Viagem aos EUA</a>
+        </article>
+      </div>
+      <details class="course-help">
+        <summary>O curso não abriu?</summary>
+        <p>Volte a esta página, confira sua conexão e tente abrir o curso novamente. Se aparecer uma tela de acesso, use a conta cadastrada pelo professor. Você pode acessar os outros cursos por esta página.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">Inglês Sob Medida</footer>
+  <script src="install.js" defer></script>
+</body>
+</html>
