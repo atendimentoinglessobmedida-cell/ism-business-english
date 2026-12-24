@@ -61,3 +61,15 @@ h2 { font-size: 1.8rem; }
 .install-button[hidden] { display: none; }
 
 .admin-title { font-size: clamp(2rem, 7vw, 5rem); overflow-wrap: anywhere; }
+
+#resume-course[hidden] { display: none; }
+
+.student-courses .course { padding: 0; border-top-width: 1px; border-inline-start: .35rem solid var(--accent); }
+.student-courses .action { display: flex; background: transparent; color: #12293b; }
+.student-courses .action:hover { background: #edf3f6; }
+main:has(.student-courses) .courses { padding-block: 1rem; }
+@media (max-width: 42rem) {
+  main:has(.student-courses) .intro { padding: 1rem; }
+  main:has(.student-courses) h1 { font-size: 2rem; }
+  main:has(.student-courses) .student-courses { gap: .5rem; }
+}
