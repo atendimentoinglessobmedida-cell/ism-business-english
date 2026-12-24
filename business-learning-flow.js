@@ -92,7 +92,9 @@
    const current=stages.findIndex(stage=>active.classList.contains('stage-'+stage)),group=current<0?5:current;
    root.classList.add('easy-core-layout');const nav=document.createElement('nav');nav.className='flow-core-steps';nav.setAttribute('aria-label','Etapas da lição');
    stages.forEach((stage,i)=>{const source=original.find(button=>button.classList.contains('stage-'+stage));if(!source)return;const button=source.cloneNode(true);button.textContent=(i+1)+'. '+labels[i];button.setAttribute('aria-current',i===group?'step':'false');nav.append(button);});
-   const description=document.createElement('p');description.textContent='Uma seção por vez. Aplicar reúne a produção, a revisão e a conclusão da lição.';toolbar.prepend(description,nav);
+   const menu=document.createElement('details');menu.className='lesson-step-menu';
+   const summary=document.createElement('summary');summary.textContent='Etapa '+(group+1)+' de '+stages.length+' · '+labels[group];
+   menu.append(summary,nav);toolbar.prepend(menu);
    if(group===5){const parts=document.createElement('nav');parts.className='lesson-substeps';parts.setAttribute('aria-label','Atividades de aplicação');for(const stage of ['speak','revise','master']){const source=original.find(button=>button.classList.contains('stage-'+stage));if(source)parts.append(source.cloneNode(true));}toolbar.append(parts);}
   }
   if(screen.classList.contains('screen-speak'))planning(screen,location.hash.split('/').slice(0,2).join('/'));
